@@ -29,7 +29,7 @@ const WIN_ANSI_EXTRAS = "€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—
  * Free-text fields (descriptions, details, client and store names) can contain
  * an emoji or other stray glyph, so swap those out rather than fail the render.
  */
-function sanitize(text: string): string {
+export function sanitize(text: string): string {
   return text
     .replace(/\r\n/g, "\n")
     .replace(/\t/g, "  ")

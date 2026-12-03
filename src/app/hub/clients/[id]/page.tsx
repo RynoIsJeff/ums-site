@@ -118,6 +118,21 @@ export default async function HubClientDetailPage({ params, searchParams }: Page
           >
             Edit
           </Link>
+          <a
+            href={`/api/hub/clients/${client.id}/statement`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-md border border-black/15 px-3 py-1.5 text-sm font-medium hover:bg-black/5"
+          >
+            View statement
+          </a>
+          <a
+            href={`/api/hub/clients/${client.id}/statement?download=1`}
+            download
+            className="rounded-md border border-black/15 px-3 py-1.5 text-sm font-medium hover:bg-black/5"
+          >
+            Download statement
+          </a>
           <DeleteClientButton clientId={client.id} companyName={client.companyName} />
         </div>
       </div>
@@ -234,6 +249,13 @@ export default async function HubClientDetailPage({ params, searchParams }: Page
                     className="text-sm font-medium text-(--primary) hover:underline"
                   >
                     All invoices
+                  </Link>
+                  <span className="text-(--hub-muted)">·</span>
+                  <Link
+                    href={`/hub/clients/${clientId}/statement`}
+                    className="text-sm font-medium text-(--primary) hover:underline"
+                  >
+                    Statement
                   </Link>
                 </div>
               </div>
