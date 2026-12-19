@@ -17,6 +17,8 @@ Use this as a deployment checklist. Never commit `.env` or `.env.local`.
 | `HUB_BOOTSTRAP_ROLE` | Yes (Hub) | Secret | `ADMIN` or `STAFF`. |
 | `FORMSPREE_FORM_ID` | Yes (contact) | Public | Formspree form ID. Safe to expose. |
 | `CRON_SECRET` | Optional | Secret | For `/api/cron/social-publish`. Use a long random value (e.g. `openssl rand -hex 32`). |
+| `UMS_MCP_TOKEN` | Optional | Secret | Turns on the Claude connector at `/api/mcp/<token>`. At least 32 random characters (`openssl rand -hex 32`). The URL is the credential: anyone with it can create, schedule and delete unpublished posts, so keep it private and rotate it if it leaks. Unset = connector off. |
+| `UMS_MCP_ACTOR_EMAIL` | Optional | — | Hub user that connector posts are credited to. Defaults to `HUB_BOOTSTRAP_EMAIL`. |
 | `RESEND_API_KEY` | Optional | Secret | Resend.com API key. Enables invoice emails when marking as Sent. |
 | `EMAIL_FROM` | Optional | — | From address for invoice emails. Defaults to company support email. Must be verified in Resend. |
 | `SEED_SAMPLE_DATA` | Optional | — | `true` to seed demo data. Use `false` in production. |
