@@ -1,24 +1,20 @@
-"use client";
-
-import { motion } from "framer-motion";
-
-export default function Section({
-  children,
-  className = "",
-}: {
+type SectionProps = {
   children: React.ReactNode;
   className?: string;
-}) {
+  tone?: "white" | "tint" | "dark";
+  id?: string;
+};
+
+const TONES = {
+  white: "bg-white",
+  tint: "bg-[var(--tint)]",
+  dark: "ums-dark",
+};
+
+export default function Section({ children, className = "", tone = "white", id }: SectionProps) {
   return (
-    <section className={`bg-white ums-bg-glow py-8 md:py-11 ${className}`}>
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.5, ease: "easeOut" }}
-      >
-        {children}
-      </motion.div>
+    <section id={id} className={`${TONES[tone]} py-16 md:py-22 ${className}`}>
+      <div className="ums-wrap ums-fade">{children}</div>
     </section>
   );
 }

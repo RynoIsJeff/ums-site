@@ -4,12 +4,13 @@ import { NavigationProgress } from "./NavigationProgress";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Ultimate Marketing Smash — Web, App & Digital Marketing",
+  metadataBase: new URL("https://ultimatemarketingsmash.com"),
+  title: "Ultimate Marketing Smash — Digital Marketing, Software & IT",
   description:
-    "UMS is a South African, founder-led studio building modern web & software products and running digital marketing for local and international brands.",
+    "Digital marketing, secure web, app and software development, Claude certified AI development and on-site and remote IT support. Based in Pongola, South Africa, working locally and internationally.",
   openGraph: {
     images: [
-      "https://ultimatemarketingsmash.com/og?title=Ultimate%20Marketing%20Smash&subtitle=Web%2C%20App%20%26%20Digital%20Marketing",
+      "https://ultimatemarketingsmash.com/og?title=Ultimate%20Marketing%20Smash&subtitle=Marketing%2C%20software%20%26%20IT",
     ],
   },
 };
@@ -25,7 +26,7 @@ export default function RootLayout({
         <script
           defer
           data-domain="ultimatemarketingsmash.com"
-          src="https://plausible.io/js/script.js"
+          src="https://plausible.io/js/script.tagged-events.js"
         ></script>
         <link rel="manifest" href="/manifest.webmanifest" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

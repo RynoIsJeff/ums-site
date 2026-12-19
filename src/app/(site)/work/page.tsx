@@ -1,113 +1,80 @@
 import Image from "next/image";
+import Link from "next/link";
+import PageHero from "@/components/PageHero";
 import Section from "@/components/Section";
 import CtaBand from "@/components/CtaBand";
-import Card from "@/components/ui/Card";
 
 export const metadata = {
-  title: "Work — UMS",
-  description: "Selected projects and outcomes.",
+  title: "Work & Case Studies — UMS",
+  description:
+    "Case studies from Ultimate Marketing Smash: social media and IT support across the SupaTrade Group's 12 stores, and websites built and hosted for Civils Agri Plant and Tugam Cattle & Game Farm.",
+  alternates: { canonical: "/work" },
   openGraph: {
-    images: [
-      "https://ultimatemarketingsmash.com/og?title=Selected%20Work&subtitle=Case%20studies%20%26%20outcomes",
-    ],
+    images: ["/og?title=Selected%20Work&subtitle=Case%20studies%20%26%20outcomes"],
   },
 };
 
 const CASES = [
   {
     slug: "supatrade",
-    title: "SupaTrade Build It Group",
+    title: "SupaTrade Group",
     summary:
-      "From a one-store social-media trial to a full-scale digital partnership across five Build It branches and multiple brands — achieving over 2500% growth in engagement since 2022.",
-    stack: ["Social Strategy", "Content Systems", "Analytics", "Upcoming HR Platform"],
-    status: "Active + Upcoming Project",
-    highlight: "2500% engagement growth",
+      "From a one-store social media trial in 2022 to social media and IT support across 12 stores: Build It, Engen, Steers and Debonairs, from Pongola to Ulundi.",
+    tags: ["Social media", "IT support", "Multi-store", "Monthly reporting"],
     logo: "/client-logo/supatrade.png",
+    w: 493,
+    h: 104,
   },
   {
     slug: "caplant",
     title: "Civils Agri Plant",
     summary:
-      "UMS designed, built and now hosts Civils Agri Plant’s full website — showcasing their Plant Hire, Sand & Stone and Brick divisions with clear service pages and a lead-driven contact funnel.",
-    stack: ["Website Build", "Service Pages", "Contact & Quote", "Hosted by UMS"],
-    status: "Completed & Managed",
-    highlight: "Live on caplant.co.za",
+      "A service-first website for plant hire, sand & stone and bricks, with a clear contact and quote flow. Designed, built and hosted by UMS.",
+    tags: ["Website", "Hosting", "Contact & quote"],
     logo: "/client-logo/caplant.png",
+    w: 500,
+    h: 310,
   },
   {
     slug: "tugam",
     title: "Tugam Cattle & Game Farm",
     summary:
-      "Phase 1: fast GoDaddy site to get TugamGameFarm.co.za live. Phase 2: full custom static site (Gulp/HTML/SCSS, Bootstrap) on Vercel — accommodation, cattle, hunting, venue hire and contact.",
-    stack: ["GoDaddy v1", "Custom Static Site", "Vercel Deploy", "UMS Managed"],
-    status: "Live on Vercel",
-    highlight: "Launch fast → Build right",
+      "Launched fast on a site builder, then rebuilt as a full custom site for accommodation, cattle, hunting and venue hire, with domain and email managed by UMS.",
+    tags: ["Website", "Domain & email", "Hosting"],
     logo: "/client-logo/tugam.png",
+    w: 492,
+    h: 318,
   },
 ];
 
 export default function WorkPage() {
   return (
-    <main className="bg-white">
-      <Section>
-        <div className="container max-w-5xl">
-          <span className="kicker">Selected Work</span>
-          <h1 className="mt-2 text-4xl md:text-5xl font-bold">
-            Case studies &amp; outcomes
-          </h1>
-          <p className="mt-4 text-black/70 max-w-2xl">
-            A snapshot of key projects we’ve built, scaled, or modernized — from multi-store retail
-            groups to construction and agri/tourism. Each one shows the “build right → grow” mindset.
-          </p>
-
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {CASES.map((c, i) => (
-              <Card key={c.slug} index={i}>
-                {/* logo block */}
-                <div className="flex h-60 items-center justify-center rounded-xl border border-black/10 bg-white mb-4">
-                  {c.logo ? (
-                    <Image src={c.logo} alt={c.title} width={200} height={160} className="max-h-42 w-auto object-contain" />
-                  ) : (
-                    <span className="text-sm text-black/40">Client logo</span>
-                  )}
-                </div>
-
-                <div>
-                  <h3 className="font-semibold">{c.title}</h3>
-                  <p className="mt-1 text-sm text-black/70">{c.summary}</p>
-
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {c.stack.map((t) => (
-                      <span key={t} className="badge">
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="mt-3 flex items-center justify-between text-xs text-black/60">
-                    <span>{c.status}</span>
-                    {c.highlight && (
-                      <span className="font-semibold text-(--primary)">
-                        {c.highlight}
-                      </span>
-                    )}
-                  </div>
-
-                  <a
-                    href={`/work/${c.slug}`}
-                    className="mt-3 inline-block text-sm"
-                    style={{ color: "var(--primary)" }}
-                  >
-                    Read the case →
-                  </a>
-                </div>
-              </Card>
-            ))}
-          </div>
+    <>
+      <PageHero
+        eyebrow="Work"
+        title="Case studies & outcomes"
+        intro="A few of the businesses we market, build for and support, from multi-store retail groups to construction and tourism."
+      />
+      <Section className="!pt-4">
+        <div className="grid gap-10 md:grid-cols-3">
+          {CASES.map((c) => (
+            <Link key={c.slug} href={`/work/${c.slug}`} className="group flex flex-col gap-3">
+              <div className="flex aspect-[4/3] items-center justify-center rounded-3xl bg-[#E6F1F3] p-12 transition-colors group-hover:bg-[#D6EAEE]">
+                <Image src={c.logo} alt="" width={c.w} height={c.h} className="max-h-full w-auto object-contain" />
+              </div>
+              <h2 className="text-2xl font-extrabold group-hover:text-[var(--primary-text)]">{c.title}</h2>
+              <p className="text-[15px] leading-relaxed text-black/70">{c.summary}</p>
+              <ul className="flex flex-wrap gap-2">
+                {c.tags.map((t) => (
+                  <li key={t} className="rounded-full bg-[var(--tint)] px-3 py-1 text-xs font-semibold text-black/70">{t}</li>
+                ))}
+              </ul>
+              <span className="ums-link mt-1">Read the case study →</span>
+            </Link>
+          ))}
         </div>
       </Section>
-
       <CtaBand />
-    </main>
+    </>
   );
 }

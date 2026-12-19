@@ -1,149 +1,112 @@
-import Image from "next/image";
+import Link from "next/link";
 import Section from "@/components/Section";
 import CtaBand from "@/components/CtaBand";
 import Card from "@/components/ui/Card";
+import CaseCover from "@/components/CaseCover";
 
 export const metadata = {
-  title: "Case Study — SupaTrade Build It Group",
+  title: "Case Study — SupaTrade Group | UMS",
   description:
-    "How Ultimate Marketing Smash helped Build It SupaTrade grow social engagement by 2500% and expand across five stores and multiple brands.",
+    "How Ultimate Marketing Smash grew from a one-store social media trial to social media and IT support across the SupaTrade Group's 12 Build It, Engen, Steers and Debonairs stores.",
+  alternates: { canonical: "/work/supatrade" },
   openGraph: {
-    images: [
-      "https://ultimatemarketingsmash.com/og?title=SupaTrade%20Build%20It%20Group&subtitle=2500%25%20Growth%20in%20Social%20Engagement",
-    ],
+    images: ["/og?title=SupaTrade%20Group&subtitle=Social%20media%20%26%20IT%20across%2012%20stores"],
   },
 };
 
+const STORES = [
+  { brand: "Build It", towns: "Pongola, Mkuze, Manguzi, Mbazwana and Ulundi" },
+  { brand: "Engen", towns: "Mbazwana, Ingwavuma and Ndumu" },
+  { brand: "Steers", towns: "Mbazwana and Ulundi" },
+  { brand: "Debonairs", towns: "Mbazwana and Ulundi" },
+];
+
 export default function SupaTradeCase() {
   return (
-    <main className="bg-white">
-      {/* HERO */}
-      <Section>
-        <div className="container max-w-5xl">
-          <span className="kicker">Case Study</span>
-          <h1 className="mt-2 text-4xl md:text-5xl font-bold">
-            SupaTrade Build It Group
-          </h1>
-          <p className="mt-4 text-black/70 max-w-3xl">
-            How Ultimate Marketing Smash transformed SupaTrade’s regional social media
-            presence into a multi-brand digital ecosystem spanning five Build It stores,
-            Engen Mbazwana, Steers Mbazwana and Debonairs Mbazwana — achieving
-            over <strong>2500% growth</strong> in social engagement since 2022.
+    <>
+      <section className="bg-white pb-6 pt-16 md:pt-20">
+        <div className="ums-wrap ums-fade">
+          <span className="ums-eyebrow">Case study</span>
+          <h1 className="mt-4 text-4xl font-extrabold tracking-tight md:text-6xl">SupaTrade Group</h1>
+          <p className="mt-5 max-w-3xl text-lg leading-relaxed text-black/70 md:text-xl">
+            What started as a one-store social media trial in 2022 is now social media and IT support across 12 stores
+            in the SupaTrade Group: Build It, Engen, Steers and Debonairs, from Pongola to Ulundi. Engagement has grown
+            by more than <strong className="text-black">2500%</strong> since we took over.
           </p>
-
-          <div className="mt-8">
-            <Image
-              src="/work/supatrade-hero.png"
-              alt="SupaTrade Build It social and brand visuals"
-              width={1200}
-              height={675}
-              className="w-full rounded-xl border border-black/10"
-            />
+          <div className="mt-10">
+            <CaseCover logo="/client-logo/supatrade.png" alt="SupaTrade Group logo" width={493} height={104} />
           </div>
+        </div>
+      </section>
+
+      <Section>
+        <h2 className="text-3xl font-extrabold tracking-tight">Background</h2>
+        <p className="mt-4 max-w-3xl text-lg leading-relaxed text-black/70">
+          In August 2022, UMS approached Build It Pongola with a proposal to refresh their social media. The work began
+          as a one-store trial in September 2022. Consistent results led SupaTrade to extend the partnership to their
+          other Build It stores and their Engen, Steers and Debonairs outlets, and later to add IT support.
+        </p>
+        <div className="mt-8 grid gap-5 md:grid-cols-3">
+          <Card>
+            <h3 className="text-lg font-extrabold">Client</h3>
+            <p className="mt-2 text-[15px] text-black/70">SupaTrade Group: 12 stores across northern KwaZulu-Natal</p>
+          </Card>
+          <Card>
+            <h3 className="text-lg font-extrabold">Services</h3>
+            <p className="mt-2 text-[15px] text-black/70">Social media, creative, monthly reporting and IT support</p>
+          </Card>
+          <Card>
+            <h3 className="text-lg font-extrabold">Duration</h3>
+            <p className="mt-2 text-[15px] text-black/70">September 2022 to today (ongoing)</p>
+          </Card>
         </div>
       </Section>
 
-      {/* OVERVIEW */}
-      <Section>
-        <div className="container max-w-5xl">
-          <h2 className="text-2xl font-semibold">Background</h2>
-          <p className="mt-3 text-black/70">
-            In August 2022, Ultimate Marketing Smash approached SupaTrade Build It Pongola
-            with a proposal to revitalise their social media presence. The engagement began
-            as a one-store trial in September 2022. Within a few months, measurable growth
-            and consistent content performance convinced SupaTrade to extend the partnership
-            to all five Build It branches and their new Engen, Steers and Debonairs outlets
-            in Mbazwana.
-          </p>
-
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            <Card index={0}>
-              <h3 className="font-semibold text-lg">Client</h3>
-              <p className="mt-2 text-sm text-black/70">
-                SupaTrade Build It Group — Pongola, Ulundi, Mkuze, Manguzi, Mbazwana
-              </p>
-            </Card>
-            <Card index={1}>
-              <h3 className="font-semibold text-lg">Engagement</h3>
-              <p className="mt-2 text-sm text-black/70">
-                Full social media strategy, creative direction, community management and
-                monthly reporting for Build It and associated brands.
-              </p>
-            </Card>
-            <Card index={2}>
-              <h3 className="font-semibold text-lg">Duration</h3>
-              <p className="mt-2 text-sm text-black/70">
-                September 2022 — Present (ongoing)
-              </p>
-            </Card>
-          </div>
+      <Section tone="tint">
+        <h2 className="text-3xl font-extrabold tracking-tight">The stores</h2>
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {STORES.map((s) => (
+            <div key={s.brand} className="rounded-3xl bg-white p-7">
+              <h3 className="text-xl font-extrabold">{s.brand}</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-black/70">{s.towns}</p>
+            </div>
+          ))}
         </div>
       </Section>
 
-      {/* RESULTS */}
       <Section>
-        <div className="container max-w-5xl">
-          <h2 className="text-2xl font-semibold">Results</h2>
-          <p className="mt-3 text-black/70">
-            Since taking over SupaTrade’s social media channels, UMS has achieved
-            consistent month-on-month growth in reach, engagement, and in-store campaign
-            participation. Compared to metrics recorded under the previous manager,
-            engagement has increased by more than <strong>2500%</strong>.
-          </p>
-
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            <Card index={0}>
-              <h3 className="font-semibold">Audience Growth</h3>
-              <ul className="mt-3 list-disc pl-5 text-black/70 space-y-1">
-                <li>5 Build It pages unified under one creative system</li>
-                <li>Over 2500% increase in engagement since 2022</li>
-                <li>Continuous month-on-month audience expansion</li>
-              </ul>
-            </Card>
-
-            <Card index={1}>
-              <h3 className="font-semibold">Operational Impact</h3>
-              <ul className="mt-3 list-disc pl-5 text-black/70 space-y-1">
-                <li>Streamlined campaign rollout across multiple regions</li>
-                <li>Consistent brand tone and visual identity</li>
-                <li>Improved coordination with local store teams</li>
-              </ul>
-            </Card>
+        <div className="grid gap-10 lg:grid-cols-2">
+          <div>
+            <h2 className="text-3xl font-extrabold tracking-tight">Social media results</h2>
+            <p className="mt-4 text-lg leading-relaxed text-black/70">
+              Compared with the previous social media manager, engagement has grown by more than 2500%, with steady
+              month-on-month growth in reach and in-store campaign participation.
+            </p>
+            <ul className="mt-5 list-disc space-y-2 pl-5 text-[15px] text-black/75">
+              <li>Store pages run under one creative system</li>
+              <li>Regional, national and store promotions rolled out on time</li>
+              <li>Consistent brand tone across every branch</li>
+              <li>Close coordination with local store teams</li>
+            </ul>
           </div>
-        </div>
-      </Section>
-
-      {/* UPCOMING PROJECT */}
-      <Section>
-        <div className="container max-w-5xl">
-          <h2 className="text-2xl font-semibold">Upcoming — SupaTrade HR Management Platform</h2>
-          <p className="mt-3 text-black/70">
-            In 2025, UMS identified a gap in SupaTrade’s internal hiring process and proposed
-            a dedicated HR Management web platform to centralise recruitment and applicant
-            tracking. SupaTrade has approved the concept, with full project development
-            scheduled for <strong>2026</strong>.
-          </p>
-          <div className="mt-6 grid gap-6 md:grid-cols-2">
-            <Card index={0}>
-              <h3 className="font-semibold">Goals</h3>
-              <ul className="mt-3 list-disc pl-5 text-black/70 space-y-1">
-                <li>Streamline internal hiring across all stores</li>
-                <li>Public job listings &amp; candidate management</li>
-                <li>Integration with Supabase + Next.js Admin</li>
-              </ul>
-            </Card>
-            <Card index={1}>
-              <h3 className="font-semibold">Status</h3>
-              <p className="mt-3 text-black/70">
-                In planning phase — to commence 2026.  
-                Designed, built and maintained by Ultimate Marketing Smash.
-              </p>
-            </Card>
+          <div>
+            <h2 className="text-3xl font-extrabold tracking-tight">IT support</h2>
+            <p className="mt-4 text-lg leading-relaxed text-black/70">
+              UMS also looks after IT across all 12 stores on monthly support plans, so the same team that runs the
+              marketing keeps the tills, computers and networks running.
+            </p>
+            <ul className="mt-5 list-disc space-y-2 pl-5 text-[15px] text-black/75">
+              <li>Monthly IT support for every store</li>
+              <li>On-site visits and IT audits</li>
+              <li>Remote support between visits for quick fixes</li>
+              <li>One point of contact for marketing and IT</li>
+            </ul>
+            <Link href="/it-services" className="ums-link mt-6 inline-block">About our IT services →</Link>
           </div>
         </div>
       </Section>
 
       <CtaBand />
-    </main>
+    </>
   );
 }

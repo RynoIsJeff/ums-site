@@ -111,6 +111,54 @@ html, body { background-color: var(--bg); color: var(--ink); }
 .nav-link:hover::after { transform: scaleX(1); }
 
 /* ================================================================
+   PUBLIC SITE (2027 refresh) — scoped "ums-" classes so the Hub is untouched
+   ================================================================ */
+:root {
+  --primary-deep: #04789B;   /* buttons: white text passes contrast */
+  --primary-text: #04708F;   /* small teal text on white */
+  --tint: #F3F7F8;
+}
+.ums-site { font-family: var(--font-jakarta), system-ui, sans-serif; color: var(--ink); overflow-x: clip; }
+.ums-site a:focus-visible, .ums-site button:focus-visible, .ums-site summary:focus-visible,
+.ums-site input:focus-visible, .ums-site select:focus-visible, .ums-site textarea:focus-visible {
+  outline: 2px solid var(--primary); outline-offset: 3px;
+}
+.ums-wrap { max-width: 75rem; margin: 0 auto; padding: 0 1.5rem; }
+.ums-btn, .ums-btn-outline, .ums-btn-light, .ums-btn-ghost-dark {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  border-radius: 999px; padding: .95rem 1.6rem; font-weight: 700; font-size: 1rem;
+  transition: background .2s ease, border-color .2s ease, color .2s ease, transform .12s ease;
+  cursor: pointer; text-decoration: none; white-space: nowrap;
+}
+.ums-btn { background: var(--primary-deep); color: #fff; border: 0; }
+.ums-btn:hover { background: #035F7B; }
+.ums-btn:disabled { opacity: .65; cursor: not-allowed; }
+.ums-btn-outline { border: 1.5px solid rgba(3,3,3,.14); color: var(--ink); background: #fff; }
+.ums-btn-outline:hover { border-color: var(--primary); color: var(--primary-text); }
+.ums-btn-light { background: var(--accent); color: var(--ink); }
+.ums-btn-light:hover { background: #5FE6EF; }
+.ums-btn-ghost-dark { border: 1.5px solid rgba(255,255,255,.3); color: #fff; }
+.ums-btn-ghost-dark:hover { border-color: var(--accent); color: var(--accent); }
+.ums-btn:active, .ums-btn-outline:active, .ums-btn-light:active, .ums-btn-ghost-dark:active { transform: scale(.98); }
+.ums-eyebrow { font-size: .8rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--primary-text); }
+.ums-dark { background-color: var(--ink); color: #fff; background-image: radial-gradient(circle at 100% 0%, rgba(2,214,228,.28), transparent 50%); }
+.ums-dark .ums-eyebrow { color: var(--accent); }
+.ums-pill { display: inline-flex; align-items: center; gap: .5rem; background: rgba(150,200,205,.22); color: #035A73; font-size: .8rem; font-weight: 700; padding: .5rem .9rem; border-radius: 999px; }
+.ums-card { background: #fff; border: 1px solid rgba(3,3,3,.08); border-radius: 1.5rem; padding: 1.75rem; }
+.ums-link { color: var(--primary-text); font-weight: 700; }
+.ums-link:hover { color: var(--ink); }
+.ums-faq summary { cursor: pointer; font-weight: 700; font-size: 1.1rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+.ums-faq summary::-webkit-details-marker { display: none; }
+.ums-faq summary::after { content: "+"; color: var(--primary-text); font-weight: 800; }
+.ums-faq details[open] summary::after { content: "−"; }
+.ums-field { width: 100%; border-radius: .9rem; border: 1px solid rgba(3,3,3,.16); padding: .8rem 1rem; font-size: 1rem; background: #fff; color: var(--ink); box-sizing: border-box; }
+.ums-field:focus { border-color: var(--primary); }
+@media (prefers-reduced-motion: no-preference) {
+  .ums-fade { animation: ums-fade .5s ease-out both; }
+}
+@keyframes ums-fade { from { transform: translateY(10px); } to { transform: none; } }
+
+/* ================================================================
    HUB — Premium workspace layout
    ================================================================ */
 :root {

@@ -1,205 +1,132 @@
 import Link from "next/link";
 import Image from "next/image";
+import { Plus_Jakarta_Sans } from "next/font/google";
+import { Facebook, Instagram, Linkedin } from "lucide-react";
 import NavClient from "@/components/NavClient";
-import { SOCIALS } from "@/lib/site";
+import { CONTACT, SERVICES, SITE_URL, SOCIALS } from "@/lib/site";
 
-export default function SiteLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
+
+const ORG_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "Ultimate Marketing Smash",
+  alternateName: "UMS",
+  url: SITE_URL,
+  logo: `${SITE_URL}/icon-512.png`,
+  slogan: "Your success is our priority",
+  telephone: "+27794905070",
+  email: CONTACT.email,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Pongola",
+    addressRegion: "KwaZulu-Natal",
+    addressCountry: "ZA",
+  },
+  areaServed: ["KwaZulu-Natal", "South Africa", "International"],
+  sameAs: [SOCIALS.facebook, SOCIALS.instagram, SOCIALS.linkedin],
+  makesOffer: SERVICES.map((s) => ({
+    "@type": "Offer",
+    itemOffered: { "@type": "Service", name: s.label, description: s.blurb, url: `${SITE_URL}${s.href}` },
+  })),
+};
+
+const footerLink = "text-black/70 hover:text-[var(--primary-text)]";
+
+export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
-    <>
+    <div className={`${jakarta.variable} ums-site`}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_JSON_LD) }}
+      />
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-100 focus:rounded-md focus:bg-(--primary) focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white focus:outline-none"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-100 focus:rounded-md focus:bg-[var(--primary-deep)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
       >
         Skip to content
       </a>
-      {/* HEADER */}
-      <header className="sticky top-0 z-50 border-b border-black/6 bg-white/80 backdrop-blur">
-        <div className="container max-w-6xl flex h-16 items-center justify-between">
-          <Link
-            href="/"
-            className="flex items-center gap-3"
-            aria-label="UMS home"
-          >
-            <Image src="/ums-logo.svg" alt="UMS" width={36} height={36} className="h-9 w-9" />
-            <div className="leading-tight">
-              <span className="block text-sm font-bold tracking-wide">
-                <span>Ultimate Marketing </span>
-                <span style={{ color: "var(--primary)" }}>Smash</span>
-              </span>
-              <span className="block text-[10px] uppercase tracking-[0.2em] text-black/60">
-                Your success is our Priority
-              </span>
-            </div>
-          </Link>
 
+      <header className="sticky top-0 z-50 h-[72px] border-b border-black/6 bg-white/90 backdrop-blur">
+        <div className="ums-wrap flex h-full items-center justify-between gap-6">
+          <Link href="/" className="flex items-center gap-3" aria-label="Ultimate Marketing Smash home">
+            <Image src="/icon-192.png" alt="" width={40} height={40} className="h-10 w-10" priority />
+            <span className="leading-tight">
+              <span className="block text-[15px] font-extrabold md:text-base">
+                Ultimate Marketing <span className="text-[var(--primary)]">Smash</span>
+              </span>
+              <span className="block text-[10px] uppercase tracking-[0.2em] text-black/60">Your success is our priority</span>
+            </span>
+          </Link>
           <NavClient />
         </div>
       </header>
 
       <main id="main-content">{children}</main>
 
-      {/* Single blue divider before footer on every page */}
-      <div className="ums-stripe" />
-
-      {/* FOOTER */}
-      <footer className="border-t border-black/6 bg-white py-12">
-        <div className="container max-w-6xl grid gap-8 md:grid-cols-4">
-          {/* Brand & socials */}
+      <div className="ums-stripe h-1" />
+      <footer className="bg-white py-14">
+        <div className="ums-wrap grid gap-10 text-sm sm:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-3">
-            <Link href="/" aria-label="UMS home">
-              <Image src="/ums-logo.svg" alt="UMS" width={32} height={32} className="h-8 w-8" />
+            <Link href="/" aria-label="Ultimate Marketing Smash home" className="inline-block">
+              <Image src="/icon-192.png" alt="" width={36} height={36} className="h-9 w-9" />
             </Link>
-            <p className="text-sm text-black/70">
-              Web, app &amp; digital marketing for brands that want results.
-              Based in Pongola, working with clients across South Africa and
-              remote.
+            <p className="text-black/70">
+              Digital marketing, software development and IT for businesses in South Africa and internationally.
             </p>
-            <div className="mt-2 flex items-center gap-2">
-              <a
-                href={SOCIALS.facebook}
-                aria-label="Facebook"
-                className="rounded-md p-1.5 hover:bg-black/6"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  className="h-5 w-5"
-                  fill="none"
-                  stroke="currentColor"
-                  style={{ color: "var(--primary)" }}
-                >
-                  <path
-                    d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3.5l.5-4H14V7a1 1 0 0 1 1-1h3z"
-                    strokeWidth="2"
-                  ></path>
-                </svg>
+            <div className="flex items-center gap-1">
+              <a href={SOCIALS.facebook} aria-label="Facebook" target="_blank" rel="noreferrer" className="rounded-lg p-2 text-[var(--primary-text)] hover:bg-black/5">
+                <Facebook className="h-5 w-5" />
               </a>
-              <a
-                href={SOCIALS.instagram}
-                aria-label="Instagram"
-                className="rounded-md p-1.5 hover:bg-black/6"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  className="h-5 w-5"
-                  fill="none"
-                  stroke="currentColor"
-                  style={{ color: "var(--primary)" }}
-                >
-                  <rect
-                    x="2"
-                    y="2"
-                    width="20"
-                    height="20"
-                    rx="5"
-                    strokeWidth="2"
-                  ></rect>
-                  <path
-                    d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"
-                    strokeWidth="2"
-                  ></path>
-                  <line
-                    x1="17.5"
-                    y1="6.5"
-                    x2="17.5"
-                    y2="6.5"
-                    strokeWidth="2"
-                  ></line>
-                </svg>
+              <a href={SOCIALS.instagram} aria-label="Instagram" target="_blank" rel="noreferrer" className="rounded-lg p-2 text-[var(--primary-text)] hover:bg-black/5">
+                <Instagram className="h-5 w-5" />
               </a>
-              <a
-                href={SOCIALS.linkedin}
-                aria-label="LinkedIn"
-                className="rounded-md p-1.5 hover:bg-black/6"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  className="h-5 w-5"
-                  fill="none"
-                  stroke="currentColor"
-                  style={{ color: "var(--primary)" }}
-                >
-                  <path
-                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-14h4v2"
-                    strokeWidth="2"
-                  ></path>
-                  <rect
-                    x="2"
-                    y="9"
-                    width="4"
-                    height="12"
-                    strokeWidth="2"
-                  ></rect>
-                  <circle cx="4" cy="4" r="2" strokeWidth="2"></circle>
-                </svg>
+              <a href={SOCIALS.linkedin} aria-label="LinkedIn" target="_blank" rel="noreferrer" className="rounded-lg p-2 text-[var(--primary-text)] hover:bg-black/5">
+                <Linkedin className="h-5 w-5" />
               </a>
             </div>
           </div>
 
-          {/* Development */}
-          <div>
-            <div className="text-sm font-semibold">Development</div>
-            <ul className="mt-3 space-y-2 text-sm text-black/70">
-              <li>Websites &amp; web apps</li>
-              <li>Job portals &amp; HR tools</li>
-              <li>Dashboards &amp; internal tools</li>
-            </ul>
-          </div>
+          <nav aria-label="Services" className="flex flex-col gap-2">
+            <span className="font-bold">Services</span>
+            {SERVICES.map((s) => (
+              <Link key={s.href} href={s.href} className={footerLink}>
+                {s.label}
+              </Link>
+            ))}
+          </nav>
 
-          {/* Marketing */}
-          <div>
-            <div className="text-sm font-semibold">Marketing</div>
-            <ul className="mt-3 space-y-2 text-sm text-black/70">
-              <li>Social media &amp; content</li>
-              <li>Meta &amp; Google Ads</li>
-              <li>Analytics &amp; reporting</li>
-            </ul>
-          </div>
+          <nav aria-label="Company" className="flex flex-col gap-2">
+            <span className="font-bold">Company</span>
+            <Link href="/work" className={footerLink}>Work &amp; case studies</Link>
+            <Link href="/about" className={footerLink}>About</Link>
+            <Link href="/contact" className={footerLink}>Contact</Link>
+            <Link href="/login" className={footerLink}>Team login</Link>
+          </nav>
 
-          {/* Company */}
-          <div>
-            <div className="text-sm font-semibold">Company</div>
-            <ul className="mt-3 space-y-2 text-sm text-black/70">
-              <li>
-                <Link href="/about" className="hover:text-black">
-                  About
-                </Link>
-              </li>
-              <li>
-                <Link href="/work" className="hover:text-black">
-                  Work &amp; case studies
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact" className="hover:text-black">
-                  Contact
-                </Link>
-              </li>
-            </ul>
+          <div className="flex flex-col gap-2">
+            <span className="font-bold">Get in touch</span>
+            <a href={CONTACT.phoneHref} className={`${footerLink} plausible-event-name=Call`}>{CONTACT.phoneDisplay}</a>
+            <a href={CONTACT.whatsappHref} target="_blank" rel="noreferrer" className={`${footerLink} plausible-event-name=WhatsApp`}>WhatsApp</a>
+            <a href={CONTACT.emailHref} className={`${footerLink} break-all`}>{CONTACT.email}</a>
+            <span className="text-black/70">{CONTACT.location} · working internationally</span>
           </div>
         </div>
 
-        <div className="container max-w-6xl mt-10 flex flex-col gap-2 items-start justify-between text-xs text-black/60 md:flex-row md:items-center">
-          <p>
-            © {new Date().getFullYear()} Ultimate Marketing Smash (Pty) Ltd.
-            All rights reserved.
-          </p>
-          <div className="flex items-center gap-4">
-            <Link href="/privacy" className="hover:text-black transition-colors">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-black transition-colors">Terms of Service</Link>
-            <p>YOUR SUCCESS IS OUR PRIORITY</p>
+        <div className="ums-wrap mt-10 flex flex-col items-start justify-between gap-3 text-xs text-black/60 md:flex-row md:items-center">
+          <p>© {new Date().getFullYear()} Ultimate Marketing Smash (Pty) Ltd. All rights reserved.</p>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link href="/privacy" className="hover:text-black">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-black">Terms of Service</Link>
+            <span>YOUR SUCCESS IS OUR PRIORITY</span>
           </div>
         </div>
       </footer>
-    </>
+    </div>
   );
 }
