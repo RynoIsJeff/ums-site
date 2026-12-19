@@ -106,15 +106,6 @@ export default function SupaTradeCase() {
         </div>
       </Section>
 
-      <Section tone="tint">
-        <h2 className="text-3xl font-extrabold tracking-tight">Next: an HR and recruitment platform</h2>
-        <p className="mt-4 max-w-3xl text-lg leading-relaxed text-black/70">
-          UMS identified a gap in SupaTrade&apos;s hiring process and proposed a dedicated HR web platform to centralise
-          job listings, applications and candidate tracking across the stores. It will be designed, built and
-          maintained by UMS.
-        </p>
-      </Section>
-
       <CtaBand />
     </>
   );
