@@ -79,9 +79,6 @@ export default function NavClient() {
                     <span className="block font-bold">{s.label}</span>
                     <span className="block text-sm text-black/65">{s.blurb}</span>
                   </span>
-                  {"isNew" in s && s.isNew ? (
-                    <span className="mt-0.5 rounded-full bg-[var(--accent)] px-2 py-0.5 text-[11px] font-extrabold">NEW</span>
-                  ) : null}
                 </Link>
               ))}
             </div>
