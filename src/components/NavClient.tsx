@@ -127,8 +127,9 @@ export default function NavClient() {
         {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
       </button>
 
-      {/* MOBILE PANEL — sits directly under the 72px header. Rendered into <body>, because the
-          header's backdrop blur would otherwise trap this fixed panel inside the header's 72px box. */}
+      {/* MOBILE PANEL — sits directly under the 72px header. Rendered outside the header (into the
+          site wrapper, which carries the site font), because the header's backdrop blur would
+          otherwise trap this fixed panel inside the header's 72px box. */}
       {open &&
         createPortal(
           <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-[72px] z-40 overflow-y-auto border-t border-black/5 bg-white md:hidden">
@@ -160,7 +161,7 @@ export default function NavClient() {
               </Link>
             </nav>
           </div>,
-          document.body,
+          document.querySelector(".ums-site") ?? document.body,
         )}
     </>
   );
