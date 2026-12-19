@@ -35,6 +35,5 @@ export const SERVICES = [
     href: "/it-services",
     label: "IT services",
     blurb: "On-site and remote IT support",
-    isNew: true,
   },
 ] as const;

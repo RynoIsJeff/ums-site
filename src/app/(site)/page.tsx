@@ -21,11 +21,9 @@ const LOGOS = [
   { src: "/client-logo/tugam.png", alt: "Tugam Cattle & Game Farm", w: 492, h: 318 },
 ];
 
-const PANEL = [
-  { Icon: Megaphone, title: "Digital marketing", text: "Social media, promotions and ads" },
-  { Icon: Code2, title: "Web, app & software", text: "Websites, portals and business systems" },
-  { Icon: Sparkles, title: "AI development", text: "Claude certified, human reviewed" },
-  { Icon: Server, title: "IT support", text: "On-site in northern KZN, remote further away", isNew: true },
+const PROOF = [
+  { figure: "12 stores", text: "across northern KZN trust us with their marketing and IT" },
+  { figure: "Since 2021", text: "helping businesses in South Africa and abroad grow" },
 ];
 
 const SERVICES = [
@@ -50,13 +48,6 @@ const SERVICES = [
     href: "/ai-development",
     cta: "AI development",
   },
-];
-
-const WHY = [
-  { title: "Since 2021", text: "Helping businesses in South Africa and abroad grow" },
-  { title: "One team", text: "Marketing, software, AI and IT, with one point of contact" },
-  { title: "On-site + remote", text: "IT support that comes to you, or connects to you" },
-  { title: "Human reviewed", text: "Every line of code checked by a developer, never left to AI alone" },
 ];
 
 const SECURE = [
@@ -110,12 +101,12 @@ export default function Home() {
           <div>
             <span className="ums-pill">New: on-site and remote IT support</span>
             <h1 className="mt-5 text-[2.6rem] font-extrabold leading-[1.04] tracking-tight md:text-6xl">
-              Marketing, software and IT. <span className="text-[var(--primary)]">One team.</span>
+              Keep your business selling <span className="text-[var(--primary)]">and your systems running.</span>
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-black/70 md:text-xl">
-              We run your digital marketing, build secure websites, apps and software with Claude certified AI
-              development, and now keep your computers and network running. Based in Pongola, South Africa, working
-              with clients locally and internationally.
+              Marketing, software and IT from one team. We run your digital marketing, build secure websites, apps and
+              software with Claude certified AI development, and keep your computers and network running. Based in
+              Pongola, South Africa, working with clients locally and internationally.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/contact" className="ums-btn plausible-event-name=Start+Project">Start a project</Link>
@@ -124,20 +115,12 @@ export default function Home() {
           </div>
 
           <div className="ums-dark rounded-[1.75rem] p-6 md:p-7">
-            <p className="ums-eyebrow px-1 pb-3">One partner for</p>
+            <p className="ums-eyebrow px-1 pb-3">Why clients stay</p>
             <ul className="grid gap-3">
-              {PANEL.map(({ Icon, title, text, isNew }) => (
-                <li key={title} className="flex items-center gap-4 rounded-2xl bg-white/[0.06] px-4 py-4">
-                  <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-[rgba(2,214,228,0.14)]">
-                    <Icon className="h-5 w-5 text-[var(--accent)]" aria-hidden="true" />
-                  </span>
-                  <span className="flex-1">
-                    <span className="block text-[17px] font-extrabold">{title}</span>
-                    <span className="block text-sm text-white/75">{text}</span>
-                  </span>
-                  {isNew ? (
-                    <span className="rounded-full bg-[var(--accent)] px-2.5 py-1 text-[11px] font-extrabold text-[var(--ink)]">NEW</span>
-                  ) : null}
+              {PROOF.map(({ figure, text }) => (
+                <li key={figure} className="rounded-2xl bg-white/[0.06] px-5 py-5">
+                  <span className="block text-4xl font-extrabold tracking-tight text-[var(--accent)] md:text-5xl">{figure}</span>
+                  <span className="mt-1 block text-[17px] text-white/85">{text}</span>
                 </li>
               ))}
             </ul>
@@ -181,29 +164,13 @@ export default function Home() {
             </div>
           ))}
           <div className="ums-dark flex flex-col gap-3 rounded-3xl p-8">
-            <div className="flex items-center justify-between">
-              <Server className="h-9 w-9 text-[var(--accent)]" aria-hidden="true" />
-              <span className="rounded-full bg-[var(--accent)] px-2.5 py-1 text-xs font-extrabold text-[var(--ink)]">NEW</span>
-            </div>
+            <Server className="h-9 w-9 text-[var(--accent)]" aria-hidden="true" />
             <h3 className="text-xl font-extrabold">IT services</h3>
             <p className="text-[15px] leading-relaxed text-white/80">On-site and remote IT support, audits, networks and monthly support plans.</p>
             <Link href="/it-services" className="mt-auto inline-flex items-center gap-1 font-bold text-[var(--accent)] hover:text-white">
               IT services <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
-        </div>
-      </Section>
-
-      {/* WHY */}
-      <Section>
-        <h2 className="text-3xl font-extrabold tracking-tight md:text-4xl">Why businesses choose UMS</h2>
-        <div className="mt-8 grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
-          {WHY.map((w) => (
-            <div key={w.title} className="border-t-[3px] border-[var(--accent)] pt-5">
-              <p className="text-3xl font-extrabold tracking-tight text-[var(--primary-text)]">{w.title}</p>
-              <p className="mt-2 text-[15px] leading-relaxed text-black/70">{w.text}</p>
-            </div>
-          ))}
         </div>
       </Section>
 
@@ -260,7 +227,7 @@ export default function Home() {
         <div className="ums-wrap">
           <div className="ums-dark grid items-center gap-10 rounded-[2rem] p-8 md:p-16 lg:grid-cols-2">
             <div>
-              <span className="ums-eyebrow">New service</span>
+              <span className="ums-eyebrow">IT services</span>
               <h2 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight md:text-[2.75rem]">IT support that comes to you</h2>
               <p className="mt-4 text-lg leading-relaxed text-white/80">
                 Monthly support plans, remote support, on-site call-outs and IT audits for stores and offices: on site
