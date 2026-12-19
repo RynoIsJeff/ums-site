@@ -21,9 +21,11 @@ const LOGOS = [
   { src: "/client-logo/tugam.png", alt: "Tugam Cattle & Game Farm", w: 492, h: 318 },
 ];
 
-const PROOF = [
-  { figure: "12 stores", text: "across northern KZN trust us with their marketing and IT" },
-  { figure: "Since 2021", text: "helping businesses in South Africa and abroad grow" },
+const PANEL = [
+  { Icon: Megaphone, title: "Digital marketing", text: "Social media, promotions and ads" },
+  { Icon: Code2, title: "Web, app & software", text: "Websites, portals and business systems" },
+  { Icon: Sparkles, title: "AI development", text: "Claude certified, human reviewed" },
+  { Icon: Server, title: "IT support", text: "On-site in northern KZN, remote further away" },
 ];
 
 const SERVICES = [
@@ -115,12 +117,17 @@ export default function Home() {
           </div>
 
           <div className="ums-dark rounded-[1.75rem] p-6 md:p-7">
-            <p className="ums-eyebrow px-1 pb-3">Why clients stay</p>
+            <p className="ums-eyebrow px-1 pb-3">One partner for</p>
             <ul className="grid gap-3">
-              {PROOF.map(({ figure, text }) => (
-                <li key={figure} className="rounded-2xl bg-white/[0.06] px-5 py-5">
-                  <span className="block text-4xl font-extrabold tracking-tight text-[var(--accent)] md:text-5xl">{figure}</span>
-                  <span className="mt-1 block text-[17px] text-white/85">{text}</span>
+              {PANEL.map(({ Icon, title, text }) => (
+                <li key={title} className="flex items-center gap-4 rounded-2xl bg-white/[0.06] px-4 py-4">
+                  <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-[rgba(2,214,228,0.14)]">
+                    <Icon className="h-5 w-5 text-[var(--accent)]" aria-hidden="true" />
+                  </span>
+                  <span className="flex-1">
+                    <span className="block text-[17px] font-extrabold">{title}</span>
+                    <span className="block text-sm text-white/75">{text}</span>
+                  </span>
                 </li>
               ))}
             </ul>
@@ -135,7 +142,12 @@ export default function Home() {
       {/* LOGOS */}
       <section className="bg-white pb-16">
         <div className="ums-wrap">
-          <p className="mb-4 text-xs font-bold uppercase tracking-[0.14em] text-black/60">Trusted by businesses like these</p>
+          <div className="mb-5 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+            <p className="text-lg font-extrabold md:text-xl">
+              <span className="text-[var(--primary-text)]">12 stores</span> across northern KZN trust us with their marketing and IT
+            </p>
+            <p className="text-sm font-bold uppercase tracking-[0.14em] text-black/60">Since 2021</p>
+          </div>
           <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
             {LOGOS.map((l) => (
               <li key={l.alt} className="flex h-24 items-center justify-center rounded-2xl border border-black/8 bg-white p-4">
