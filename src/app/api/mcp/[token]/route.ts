@@ -15,11 +15,11 @@ import { callTool, listToolsForMcp } from "@/lib/mcp/tools";
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
-const SERVER_INFO = { name: "ums-hub", title: "UMS-Hub", version: "1.0.0" };
+const SERVER_INFO = { name: "ums-hub", title: "UMS-Hub", version: "1.1.0" };
 const SUPPORTED_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 const INSTRUCTIONS =
   "Tools for UMS-Hub, Ultimate Marketing Smash's social media scheduler. Times without an offset are South African time (SAST, +02:00). " +
-  "Upload pictures with upload_media or create_upload_url, then attach the returned URL in create_posts or set_post_media. " +
+  "Upload pictures with import_media_from_github (after pushing them to the private GitHub media inbox), upload_media or create_upload_url, then attach the returned URL in create_posts or set_post_media. " +
   "Posts are created as DRAFT by default; SCHEDULED posts go public on Facebook (and Instagram where linked) at their time, so schedule only with the owner's approval.";
 
 function tokenMatches(given: string): boolean {
