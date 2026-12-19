@@ -236,6 +236,78 @@ const uploadMedia = defineTool({
   },
 });
 
+// ---------------------------------------------------------------------------
+// GitHub media inbox
+//
+// Claude sessions can push files to GitHub but can't reach Supabase directly.
+// So Claude pushes a picture to a private "inbox" repo, then calls this tool;
+// the hub fetches it server-side with a read-only token and stores it in the
+// social-media bucket like any other upload.
+// ---------------------------------------------------------------------------
+
+const EXT_TO_CONTENT_TYPE: Record<string, string> = {
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  png: "image/png",
+  webp: "image/webp",
+  gif: "image/gif",
+  mp4: "video/mp4",
+  mov: "video/quicktime",
+};
+
+const importMediaFromGithub = defineTool({
+  name: "import_media_from_github",
+  title: "Import a picture from the GitHub inbox",
+  description:
+    "Copy a picture or video that was pushed to the private GitHub media inbox repo into the hub's social-media bucket, and get its public URL for create_posts / set_post_media. Give the file's path in the repo (e.g. 2027-01/duram-1-15-jan.jpg) and optionally the branch or commit. Max 15 MB.",
+  input: z.object({
+    path: z
+      .string()
+      .min(1)
+      .max(300)
+      .regex(/^(?!\/)(?!.*\.\.)[A-Za-z0-9._\-\/ ]+$/, "Use a plain relative path inside the repo."),
+    ref: z.string().max(100).regex(/^[A-Za-z0-9._\-\/]+$/).optional().describe("Branch, tag or commit; defaults to the repo's default branch."),
+  }),
+  annotations: { readOnlyHint: false, destructiveHint: false },
+  run: async ({ path, ref }) => {
+    requireServiceKey();
+    const token = process.env.GITHUB_MEDIA_TOKEN;
+    const repo = process.env.GITHUB_MEDIA_REPO || "RynoIsJeff/ums-media-inbox";
+    if (!token) throw new ToolError("GITHUB_MEDIA_TOKEN is not configured on the server.");
+    if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo)) throw new ToolError("GITHUB_MEDIA_REPO must look like owner/repo.");
+
+    const ext = (path.split(".").pop() ?? "").toLowerCase();
+    const contentType = EXT_TO_CONTENT_TYPE[ext];
+    if (!contentType) throw new ToolError(`Unsupported file type ".${ext}". Use jpg, png, webp, gif, mp4 or mov.`);
+
+    const encodedPath = path.split("/").map(encodeURIComponent).join("/");
+    const url = `https://api.github.com/repos/${repo}/contents/${encodedPath}${ref ? `?ref=${encodeURIComponent(ref)}` : ""}`;
+    const res = await fetch(url, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github.raw",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "ums-hub",
+      },
+      cache: "no-store",
+    });
+    if (res.status === 404) throw new ToolError(`Not found in ${repo}: ${path}${ref ? ` @ ${ref}` : ""}`);
+    if (!res.ok) throw new ToolError(`GitHub returned HTTP ${res.status} for ${path}.`);
+    const len = Number(res.headers.get("content-length") ?? "0");
+    if (len > MAX_UPLOAD_BYTES) throw new ToolError("File too large (max 15 MB).");
+    const bytes = new Uint8Array(await res.arrayBuffer());
+    if (bytes.byteLength === 0) throw new ToolError("The file is empty.");
+    if (bytes.byteLength > MAX_UPLOAD_BYTES) throw new ToolError("File too large (max 15 MB).");
+
+    const supabase = createAdminClient();
+    const objectPath = newObjectPath(path.split("/").pop() ?? "upload", contentType);
+    const { error } = await supabase.storage.from(BUCKET).upload(objectPath, bytes, { contentType, upsert: false });
+    if (error) throw new ToolError(`Upload failed: ${error.message}`);
+    const { data } = supabase.storage.from(BUCKET).getPublicUrl(objectPath);
+    return { url: data.publicUrl, bytes: bytes.byteLength, contentType, source: `${repo}/${path}${ref ? `@${ref}` : ""}` };
+  },
+});
+
 const createUploadUrl = defineTool({
   name: "create_upload_url",
   title: "Get a one-time upload link",
@@ -525,6 +597,7 @@ export const TOOLS: ToolDef<any>[] = [
   listClients,
   listPages,
   uploadMedia,
+  importMediaFromGithub,
   createUploadUrl,
   listPosts,
   createPosts,
