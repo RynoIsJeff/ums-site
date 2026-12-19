@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
@@ -43,6 +44,21 @@ export default function NavClient() {
       document.removeEventListener("keydown", onKey);
     };
   }, [servicesOpen]);
+
+  // While the mobile menu is open: Escape closes it and the page behind doesn't scroll
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
 
   const servicesActive = SERVICES.some((s) => isActive(pathname, s.href));
   const linkClass = (active: boolean) =>
@@ -111,38 +127,41 @@ export default function NavClient() {
         {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
       </button>
 
-      {/* MOBILE PANEL — sits directly under the 72px header */}
-      {open && (
-        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-[72px] z-40 overflow-y-auto border-t border-black/5 bg-white md:hidden">
-          <nav className="ums-wrap flex flex-col gap-1 py-4" aria-label="Mobile">
-            <p className="px-3 pb-1 pt-2 text-xs font-bold uppercase tracking-[0.14em] text-black/55">Services</p>
-            {SERVICES.map((s) => (
-              <Link
-                key={s.href}
-                href={s.href}
-                onClick={closeAll}
-                className={`rounded-xl px-3 py-3 text-base ${isActive(pathname, s.href) ? "bg-[var(--tint)] font-bold" : "font-medium"}`}
-              >
-                {s.label}
+      {/* MOBILE PANEL — sits directly under the 72px header. Rendered into <body>, because the
+          header's backdrop blur would otherwise trap this fixed panel inside the header's 72px box. */}
+      {open &&
+        createPortal(
+          <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-[72px] z-40 overflow-y-auto border-t border-black/5 bg-white md:hidden">
+            <nav className="ums-wrap flex flex-col gap-1 py-4" aria-label="Mobile">
+              <p className="px-3 pb-1 pt-2 text-xs font-bold uppercase tracking-[0.14em] text-black/55">Services</p>
+              {SERVICES.map((s) => (
+                <Link
+                  key={s.href}
+                  href={s.href}
+                  onClick={closeAll}
+                  className={`rounded-xl px-3 py-3 text-base ${isActive(pathname, s.href) ? "bg-[var(--tint)] font-bold" : "font-medium"}`}
+                >
+                  {s.label}
+                </Link>
+              ))}
+              <div className="my-2 h-px bg-black/8" />
+              {NAV_ITEMS.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={closeAll}
+                  className={`rounded-xl px-3 py-3 text-base ${isActive(pathname, item.href) ? "bg-[var(--tint)] font-bold" : "font-medium"}`}
+                >
+                  {item.label}
+                </Link>
+              ))}
+              <Link href="/contact" className="ums-btn mt-4" onClick={closeAll}>
+                Start a project
               </Link>
-            ))}
-            <div className="my-2 h-px bg-black/8" />
-            {NAV_ITEMS.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={closeAll}
-                className={`rounded-xl px-3 py-3 text-base ${isActive(pathname, item.href) ? "bg-[var(--tint)] font-bold" : "font-medium"}`}
-              >
-                {item.label}
-              </Link>
-            ))}
-            <Link href="/contact" className="ums-btn mt-4" onClick={closeAll}>
-              Start a project
-            </Link>
-          </nav>
-        </div>
-      )}
+            </nav>
+          </div>,
+          document.body,
+        )}
     </>
   );
 }
