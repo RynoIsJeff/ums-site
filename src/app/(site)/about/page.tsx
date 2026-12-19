@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Section from "@/components/Section";
 import PageHero from "@/components/PageHero";
 import CtaBand from "@/components/CtaBand";
@@ -21,11 +20,6 @@ const ENTRY = [
   { n: "04", t: "Maintain", d: "Hosting, updates, content and monthly reporting. This is where most of our long client relationships sit." },
 ];
 
-const TIMELINE = [
-  { y: "2021", t: "Ultimate Marketing Smash founded in Pongola by Ryno van der Walt." },
-  { y: "2022", t: "Started with one Build It store; the partnership grew into the wider SupaTrade Group." },
-  { y: "Today", t: "Digital marketing, software, AI development and IT support for clients in South Africa and internationally." },
-];
 
 export default function AboutPage() {
   return (
@@ -85,21 +79,6 @@ export default function AboutPage() {
             </div>
           ))}
         </div>
-      </Section>
-
-      <Section>
-        <h2 className="text-3xl font-extrabold tracking-tight md:text-4xl">Our story so far</h2>
-        <ol className="mt-8 grid gap-6 border-l-2 border-[var(--accent)] pl-6">
-          {TIMELINE.map((t) => (
-            <li key={t.y}>
-              <p className="text-xl font-extrabold text-[var(--primary-text)]">{t.y}</p>
-              <p className="mt-1 text-base leading-relaxed text-black/70">{t.t}</p>
-            </li>
-          ))}
-        </ol>
-        <p className="mt-10 text-base text-black/70">
-          See the work in our <Link className="ums-link" href="/work">case studies</Link>.
-        </p>
       </Section>
 
       <Section tone="tint">
