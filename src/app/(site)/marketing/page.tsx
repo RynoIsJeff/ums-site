@@ -1,157 +1,89 @@
+import Link from "next/link";
+import { Megaphone, LineChart, Users, Store, CalendarClock, Target } from "lucide-react";
 import Section from "@/components/Section";
+import PageHero from "@/components/PageHero";
+import Faq from "@/components/Faq";
 import CtaBand from "@/components/CtaBand";
-import Card from "@/components/ui/Card";
-import { Megaphone, LineChart, Users } from "lucide-react";
 
 export const metadata = {
-  title: "Digital Marketing — UMS",
+  title: "Digital Marketing — Social Media, Promotions & Ads | UMS",
   description:
-    "Social media, Meta & Google Ads, e-commerce marketing and analytics — built around your goals.",
+    "Social media management for single and multi-store brands, promotions, Meta and Google ads and monthly reporting, from a team that also builds your website and runs your IT.",
+  alternates: { canonical: "/marketing" },
   openGraph: {
-    images: [
-      "https://ultimatemarketingsmash.com/og?title=Digital%20Marketing&subtitle=Your%20success%20is%20our%20Priority",
-    ],
+    images: ["/og?title=Digital%20Marketing&subtitle=Social%20media%2C%20promotions%20%26%20ads"],
   },
 };
 
 const SERVICES = [
-  {
-    Icon: Megaphone,
-    t: "Paid & Social",
-    d: "Meta, Instagram, Google Search & Display, YouTube, TikTok. Creatives that drive real reach, foot traffic and conversions.",
-  },
-  {
-    Icon: LineChart,
-    t: "Analytics & Reporting",
-    d: "GA4, Meta insights, foot-traffic trends, e-commerce dashboards and monthly reporting you can actually use.",
-  },
-  {
-    Icon: Users,
-    t: "Content & Community",
-    d: "Full content systems, scheduling, engagement management and community support across multiple brands or stores.",
-  },
+  { Icon: Users, t: "Social media management", d: "Content, scheduling and community management across Facebook and Instagram." },
+  { Icon: Store, t: "Multi-store promotions", d: "Regional, national and store promotions rolled out on time across every branch page." },
+  { Icon: Megaphone, t: "Meta & Google ads", d: "Paid campaigns that drive reach, foot traffic, leads and online sales." },
+  { Icon: CalendarClock, t: "Planned and scheduled", d: "Posts planned ahead and scheduled on time, so nothing is missed." },
+  { Icon: LineChart, t: "Monthly reporting", d: "Clear reports on reach, engagement and results, in plain language." },
+  { Icon: Target, t: "Strategy", d: "A content plan, tone and posting rhythm that fits your brand and your goals." },
 ];
 
-const PROCESS = [
-  {
-    title: "01 — Audit & quick wins",
-    text: "We start by reviewing your current social channels, ad accounts and web presence. Then we implement fast improvements to stabilise performance.",
-  },
-  {
-    title: "02 — Strategy & rollout",
-    text: "We map out your content system, tone, posting structure, paid strategy and any required assets. Then we execute monthly with tight feedback loops.",
-  },
-  {
-    title: "03 — Optimise & scale",
-    text: "Consistent reporting, creative experiments, budget reviews and channel expansion — always tied to real goals like sales, leads or foot traffic.",
-  },
+const STEPS = [
+  { t: "Audit & quick wins", d: "We review your pages, ads and website, then fix the quick things first." },
+  { t: "Plan & roll out", d: "We agree a content system, posting rhythm and paid plan, then run it every month." },
+  { t: "Report & improve", d: "Monthly reports and regular reviews, always tied to real goals like sales, leads or foot traffic." },
+];
+
+const FAQ = [
+  { q: "Can you manage pages for several stores?", a: "Yes. We run pages for multi-store groups, keeping every branch on brand and on time with promotions." },
+  { q: "Do you design the posts?", a: "Yes. We create the graphics and captions for your posts and promotions." },
+  { q: "What does it cost?", a: "There is no public price list. Plans are scoped per page, per channel and per goal." },
 ];
 
 export default function MarketingPage() {
   return (
-    <main className="bg-white">
-      {/* HERO */}
-      <Section>
-        <div className="container max-w-5xl">
-          <span className="kicker">Marketing</span>
-          <h1 className="mt-2 text-[2.1rem] md:text-5xl font-bold">
-            Digital marketing for brands that want results.
-          </h1>
-          <p className="mt-4 text-black/70">
-            From multi-store retail groups to online brands — we manage social
-            media, run paid ads and build content systems that your business can
-            grow on. No public pricing, because every plan is scoped
-            per-channel, per-market and per-goal.
-          </p>
+    <>
+      <PageHero
+        eyebrow="Digital marketing"
+        title="Digital marketing for businesses that want results"
+        intro="From single shops to multi-store retail groups, we manage your social media, run your promotions and ads, and report back in plain language."
+      >
+        <Link href="/contact" className="ums-btn plausible-event-name=Start+Project">Start a project</Link>
+        <Link href="/work/supatrade" className="ums-btn-outline">See the SupaTrade case study</Link>
+      </PageHero>
 
-          {/* Who this is for */}
-          <p className="mt-6 text-sm text-black/60">Who this is for:</p>
-          <ul className="mt-1 text-sm text-black/70 list-disc pl-5 space-y-1">
-            <li>
-              Retail groups with multiple branches (SupaTrade, Build It, Engen).
-            </li>
-            <li>E-commerce stores needing ads + content working together.</li>
-            <li>
-              Brands that want predictable monthly marketing with real
-              reporting.
-            </li>
-          </ul>
+      <Section tone="tint">
+        <h2 className="text-3xl font-extrabold tracking-tight md:text-[2.75rem]">What we help you do</h2>
+        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {SERVICES.map(({ Icon, t, d }) => (
+            <div key={t} className="flex flex-col gap-3 rounded-3xl bg-white p-8">
+              <Icon className="h-8 w-8 text-[var(--primary)]" aria-hidden="true" />
+              <h3 className="text-xl font-extrabold">{t}</h3>
+              <p className="text-[15px] leading-relaxed text-black/70">{d}</p>
+            </div>
+          ))}
         </div>
       </Section>
 
-      {/* SERVICES */}
       <Section>
-        <div className="container max-w-5xl">
-          <h2 className="text-2xl md:text-3xl font-semibold">
-            What we help you do
-          </h2>
-          <p className="mt-3 text-black/70 max-w-2xl">
-            From content creation to full paid media management — we plug into
-            your team the same way we do for SupaTrade, Engen Mbazwana and our
-            e-commerce partners.
-          </p>
+        <h2 className="text-3xl font-extrabold tracking-tight md:text-4xl">How we work</h2>
+        <ol className="mt-9 grid gap-10 md:grid-cols-3">
+          {STEPS.map((s, i) => (
+            <li key={s.t} className="flex flex-col gap-3">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[rgba(150,200,205,0.35)] font-extrabold text-[#035A73]">{i + 1}</span>
+              <h3 className="text-xl font-extrabold">{s.t}</h3>
+              <p className="text-base leading-relaxed text-black/70">{s.d}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
 
-          <div className="mt-8 grid gap-6 md:grid-cols-3 text-left">
-            {SERVICES.map(({ Icon, t, d }, i) => (
-              <Card key={t} index={i}>
-                <div
-                  className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl"
-                  style={{
-                    background:
-                      "color-mix(in oklab, var(--primary) 12%, #ffffff)",
-                  }}
-                >
-                  <Icon
-                    className="h-5 w-5"
-                    style={{ color: "var(--primary)" }}
-                  />
-                </div>
-                <h3 className="font-semibold text-lg">{t}</h3>
-                <p className="mt-2 text-sm text-black/70">{d}</p>
-              </Card>
-            ))}
+      <Section tone="tint">
+        <div className="max-w-3xl">
+          <h2 className="text-3xl font-extrabold tracking-tight md:text-4xl">Questions</h2>
+          <div className="mt-2">
+            <Faq items={FAQ} />
           </div>
         </div>
       </Section>
 
-      {/* PROCESS */}
-      <Section>
-        <div className="container max-w-5xl">
-          <h2 className="text-2xl md:text-3xl font-semibold">How we work</h2>
-          <p className="mt-3 text-black/70 max-w-2xl">
-            Whether you&apos;re running a single store or multiple brands, our
-            marketing framework keeps things consistent, measurable and easy for
-            you to manage.
-          </p>
-
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {PROCESS.map((step, index) => (
-              <Card key={step.title} index={index}>
-                <h3 className="text-xs font-semibold uppercase tracking-wide text-black/60">
-                  {step.title}
-                </h3>
-                <p className="mt-2 text-sm text-black/70">{step.text}</p>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </Section>
-
-      {/* MINI CTA */}
-      <Section>
-        <div className="container max-w-3xl text-center">
-          <h2 className="text-2xl font-semibold">
-            Need help with your marketing plan or monthly content?
-          </h2>
-          <p className="mt-3 text-sm text-black/70">
-            Send us your current profiles, a few recent posts, or a quick Loom
-            walkthrough — we&apos;ll explain exactly what we would change,
-            improve or scale next.
-          </p>
-        </div>
-      </Section>
-
-      <CtaBand />
-    </main>
+      <CtaBand title="Need help with your monthly content?" text="Send us links to your pages and we'll tell you what we would change, improve or scale next." />
+    </>
   );
 }

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import CaseCover from "@/components/CaseCover";
 import Section from "@/components/Section";
 import CtaBand from "@/components/CtaBand";
 import Card from "@/components/ui/Card";
@@ -16,12 +16,12 @@ export const metadata = {
 
 export default function TugamCase() {
   return (
-    <main className="bg-white">
+    <>
       {/* HERO */}
       <Section>
-        <div className="container max-w-5xl">
-          <span className="kicker">Case Study</span>
-          <h1 className="mt-2 text-4xl md:text-5xl font-bold">Tugam Cattle & Game Farm</h1>
+        <div>
+          <span className="ums-eyebrow">Case study</span>
+          <h1 className="mt-4 text-4xl font-extrabold tracking-tight md:text-6xl">Tugam Cattle & Game Farm</h1>
           <p className="mt-4 text-black/70 max-w-3xl">
             Tugam needed a professional website to showcase their game farm in Pongola, KwaZulu-Natal — accommodation,
             venue hire, Ankole cattle and hunting experiences. UMS first shipped a fast GoDaddy builder site to get them
@@ -29,21 +29,15 @@ export default function TugamCase() {
           </p>
 
           <div className="mt-8">
-            <Image
-              src="/work/tugam-hero.png"
-              alt="Tugam Cattle & Game Farm website"
-              width={1200}
-              height={675}
-              className="w-full rounded-xl border border-black/10"
-            />
+            <CaseCover logo="/client-logo/tugam.png" alt="Tugam Cattle and Game Farm logo" width={492} height={318} />
           </div>
         </div>
       </Section>
 
       {/* PROJECT CONTEXT */}
       <Section>
-        <div className="container max-w-5xl">
-          <h2 className="text-2xl font-semibold">Project Context</h2>
+        <div>
+          <h2 className="text-3xl font-extrabold tracking-tight">Project Context</h2>
           <p className="mt-3 text-black/70">
             The goal was speed-to-live first: Tugam needed a credible web presence fast — something they could
             point guests, hunters and partners to. Phase 1 used GoDaddy’s website builder for a quick go-live.
@@ -77,8 +71,8 @@ export default function TugamCase() {
 
       {/* PHASE 1: FAST LAUNCH */}
       <Section>
-        <div className="container max-w-5xl">
-          <h2 className="text-2xl font-semibold">Phase 1 — Fast Launch</h2>
+        <div>
+          <h2 className="text-3xl font-extrabold tracking-tight">Phase 1 — Fast Launch</h2>
           <p className="mt-3 text-black/70">
             We prioritised time-to-value: a neat hero, farm description, accommodation info, contact details,
             and a way for visitors to reach out. Using GoDaddy meant Tugam was live quickly and could start
@@ -108,8 +102,8 @@ export default function TugamCase() {
 
       {/* PHASE 2: CUSTOM STATIC SITE */}
       <Section>
-        <div className="container max-w-5xl">
-          <h2 className="text-2xl font-semibold">Phase 2 — Custom Static Site (Live)</h2>
+        <div>
+          <h2 className="text-3xl font-extrabold tracking-tight">Phase 2 — Custom Static Site (Live)</h2>
           <p className="mt-3 text-black/70">
             UMS built a full custom site for Tugam Cattle & Game Farm: static HTML with Gulp partials, SCSS, Bootstrap 4,
             jQuery, Slick, Colorbox, Shuffle and Leaflet for maps. The site is built from source, deployed on Vercel
@@ -143,8 +137,8 @@ export default function TugamCase() {
 
       {/* OUTCOME */}
       <Section>
-        <div className="container max-w-5xl">
-          <h2 className="text-2xl font-semibold">Outcome</h2>
+        <div>
+          <h2 className="text-3xl font-extrabold tracking-tight">Outcome</h2>
           <p className="mt-3 text-black/70">
             Tugam got online quickly with Phase 1, then received a full custom site that reflects their real offering:
             accommodation, cattle, hunting, venue hire and clear contact. The “launch fast → build right” pattern gave
@@ -168,6 +162,6 @@ export default function TugamCase() {
       </Section>
 
       <CtaBand />
-    </main>
+    </>
   );
 }

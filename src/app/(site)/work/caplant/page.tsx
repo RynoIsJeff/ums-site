@@ -1,4 +1,4 @@
-import Image from "next/image";
+import CaseCover from "@/components/CaseCover";
 import Section from "@/components/Section";
 import CtaBand from "@/components/CtaBand";
 import Card from "@/components/ui/Card";
@@ -16,11 +16,11 @@ export const metadata = {
 
 export default function CivilsAgriPlantCase() {
   return (
-    <main className="bg-white">
+    <>
       <Section>
-        <div className="container max-w-5xl">
-          <span className="kicker">Case Study</span>
-          <h1 className="mt-2 text-4xl md:text-5xl font-bold">
+        <div>
+          <span className="ums-eyebrow">Case study</span>
+          <h1 className="mt-4 text-4xl font-extrabold tracking-tight md:text-6xl">
             Civils Agri Plant
           </h1>
           <p className="mt-4 text-black/70 max-w-3xl">
@@ -30,20 +30,14 @@ export default function CivilsAgriPlantCase() {
           </p>
 
           <div className="mt-8">
-            <Image
-              src="/work/caplant-hero.png"
-              alt="Civils Agri Plant website designed and developed by UMS"
-              width={1200}
-              height={675}
-              className="w-full rounded-xl border border-black/10"
-            />
+            <CaseCover logo="/client-logo/caplant.png" alt="Civils Agri Plant logo" width={500} height={310} />
           </div>
         </div>
       </Section>
 
       <Section>
-        <div className="container max-w-5xl">
-          <h2 className="text-2xl font-semibold">Project Context</h2>
+        <div>
+          <h2 className="text-3xl font-extrabold tracking-tight">Project Context</h2>
           <p className="mt-3 text-black/70">
             Civils Agri Plant serves the Western Cape construction and agriculture sector, offering
             material supply and earthmoving — but the business needed a site that clearly explained
@@ -76,8 +70,8 @@ export default function CivilsAgriPlantCase() {
       </Section>
 
       <Section>
-        <div className="container max-w-5xl">
-          <h2 className="text-2xl font-semibold">What UMS Built</h2>
+        <div>
+          <h2 className="text-3xl font-extrabold tracking-tight">What UMS Built</h2>
           <p className="mt-3 text-black/70">
             We built a clean, sectional website that matches Civils Agri Plant’s actual service tree — so the
             pages people visit most (“Plant Hire”, “Sand &amp; Stone”, “Bricks”) are now direct entries
@@ -108,8 +102,8 @@ export default function CivilsAgriPlantCase() {
       </Section>
 
       <Section>
-        <div className="container max-w-5xl">
-          <h2 className="text-2xl font-semibold">Hosting &amp; Ongoing Management</h2>
+        <div>
+          <h2 className="text-3xl font-extrabold tracking-tight">Hosting &amp; Ongoing Management</h2>
           <p className="mt-3 text-black/70">
             UMS hosts the Civils Agri Plant website and keeps content, links and contact details up to date.
             The client doesn’t have to manage servers or updates — they send changes to UMS and we ship.
@@ -138,8 +132,8 @@ export default function CivilsAgriPlantCase() {
       </Section>
 
       <Section>
-        <div className="container max-w-5xl">
-          <h2 className="text-2xl font-semibold">Outcome</h2>
+        <div>
+          <h2 className="text-3xl font-extrabold tracking-tight">Outcome</h2>
           <p className="mt-3 text-black/70">
             Civils Agri Plant now has a modern, mobile-friendly site that actually reflects how the business
             sells: materials + services + contact. It’s structured for future growth — more products,
@@ -163,6 +157,6 @@ export default function CivilsAgriPlantCase() {
       </Section>
 
       <CtaBand />
-    </main>
+    </>
   );
 }
